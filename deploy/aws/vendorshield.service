@@ -1,0 +1,24 @@
+# /etc/systemd/system/vendorshield.service
+[Unit]
+Description=VendorShield AI API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=vendorshield
+WorkingDirectory=/opt/vendorshield/backend
+EnvironmentFile=/etc/vendorshield.env
+# One worker, because the sign-in rate limiter keeps its counters in memory. See docs/AWS_DEPLOYMENT.md before adding more.
+ExecStart=/opt/vendorshield/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1
+LogsDirectory=vendorshield
+StandardOutput=append:/var/log/vendorshield/api.log
+StandardError=append:/var/log/vendorshield/api.log
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/vendorshield/backend/data
+
+[Install]
+WantedBy=multi-user.target

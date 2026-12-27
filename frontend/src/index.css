@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@fontsource-variable/hanken-grotesk";
+
+@theme {
+  --font-sans: "Hanken Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+  --color-navy: #0b1f3a;
+  --color-navy-2: #15305a;
+  --color-blue: #1d5fd1;
+  --color-blue-dark: #174ca8;
+  --color-blue-wash: #eaf1fd;
+  --color-ink: #14243b;
+  --color-muted: #566880;
+  --color-line: #dbe2eb;
+  --color-page: #f3f5f9;
+  --color-low: #0b7a4b;
+  --color-low-wash: #e4f4ec;
+  --color-medium: #925800;
+  --color-medium-wash: #fdf1d8;
+  --color-high: #b9262f;
+  --color-high-wash: #fce9ea;
+}
+
+@layer base {
+  html { color: var(--color-ink); background: var(--color-page); }
+  body { font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-weight: 650; letter-spacing: -0.012em; text-wrap: balance; }
+  button, [role="button"], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; }
+  ::placeholder { color: #8493a8; }
+  dialog { color: inherit; }
+  dialog::backdrop { background: rgb(11 31 58 / 0.5); }
+}
+
+@layer components {
+  /* Contains visually hidden labels, which would otherwise widen the page on phones */
+  .overflow-x-auto { position: relative; }
+  .control {
+    width: 100%; min-height: 2.5rem; padding: 0.4rem 0.7rem; background: #fff; border: 1px solid #b9c5d4; border-radius: 5px;
+  }
+  .control:hover { border-color: #8a9bb1; }
+  .control:focus { outline: 2px solid var(--color-blue); outline-offset: -1px; }
+  .control[aria-invalid="true"] { border-color: var(--color-high); }
+  .panel { background: #fff; border: 1px solid var(--color-line); border-radius: 8px; }
+  .data { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .data th { text-align: left; font-weight: 600; color: var(--color-muted); padding: 0.6rem 1rem; border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+  .data td { padding: 0.75rem 1rem; border-bottom: 1px solid #ebeff4; vertical-align: middle; }
+  .data :is(th, td):first-child { padding-left: 1.25rem; }
+  .data :is(th, td):last-child { padding-right: 1.25rem; }
+  .data tbody tr:last-child :is(th, td) { border-bottom: 0; }
+  .data tbody tr:hover { background: #f8fafc; }
+  .num { font-variant-numeric: tabular-nums; }
+  .link { color: var(--color-blue-dark); font-weight: 550; }
+  .link:hover { text-decoration: underline; }
+}
+
+.recharts-wrapper :focus { outline: none; }
+.recharts-wrapper :focus-visible { outline: 2px solid var(--color-blue); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
